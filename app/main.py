@@ -1,19 +1,18 @@
+
 from fastapi import FastAPI
 
 from app.api.auth import router as auth_router
-from app.api.orders import router as orders_router
-from app.api.riders import router as riders_router
-from app.api.payments import router as payments_router
 from app.api.eval import router as eval_router
+from app.api.orders import router as orders_router
+from app.api.payments import router as payment_router
+from app.api.riders import router as riders_router
 from app.api.support import router as support_router
-
 
 app = FastAPI(
     title="Tomato Live API",
     description="Food Order Dispatch and Live Tracking Backend",
     version="1.0.0"
 )
-
 
 @app.get("/")
 def home():
@@ -22,7 +21,6 @@ def home():
         "status": "running"
     }
 
-
 @app.get("/health")
 def health_check():
     return {
@@ -30,11 +28,9 @@ def health_check():
         "application": "Tomato Live"
     }
 
-
-# Register all routers
 app.include_router(auth_router)
-app.include_router(orders_router)
-app.include_router(riders_router)
-app.include_router(payments_router)
-app.include_router(support_router)
 app.include_router(eval_router)
+app.include_router(orders_router)
+app.include_router(payment_router)
+app.include_router(riders_router)
+app.include_router(support_router)
